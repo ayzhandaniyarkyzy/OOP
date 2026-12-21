@@ -1,3 +1,7 @@
+package library;
+
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
         Book book1 = new Book("1984", 1949, "George Orwell", true);
@@ -8,7 +12,7 @@ public class Main {
         System.out.println(book1.getYear());
         System.out.println(book1.getAuthor());
 
-        System.out.println("Book age: "
+        System.out.println("library.Book age: "
                 + book1.calculateAge(2026));
 
         System.out.println(book1.getAvailable());
@@ -45,5 +49,41 @@ public class Main {
         librarian1.increaseSalary(50000);
 
         System.out.println("New salary: " + librarian1.getSalary());
+
+        System.out.println("\n=== ALL BOOKS ===");
+
+        Book[] books = {book1, book2, book3};
+        for (int i = 0; i < books.length; i++) {
+            System.out.println("Name: " + books[i].getName());
+            System.out.println("Year: " + books[i].getYear());
+            System.out.println("Author: " + books[i].getAuthor());
+            System.out.println("Available: " + books[i].getAvailable());
+            System.out.println("----------------");
+        }
+
+        Scanner scanner = new Scanner(System.in);
+        Reader reader2 = new Reader();
+
+        System.out.println(reader2.getBooksBorrowed());
+
+        System.out.print("Enter your name: ");
+        String name = scanner.nextLine();
+
+        System.out.print("Enter your age: ");
+        int age = scanner.nextInt();
+
+        System.out.print("Enter number of borrowed books: ");
+        int booksBorrowed = scanner.nextInt();
+
+        reader2.setName(name);
+        reader2.setAge(age);
+        reader2.setBooksBorrowed(booksBorrowed);
+
+        System.out.println("After modification:");
+        System.out.println(reader2.getName());
+        System.out.println(reader2.getAge());
+        System.out.println(reader2.getBooksBorrowed());
+
+        scanner.close();
     }
 }

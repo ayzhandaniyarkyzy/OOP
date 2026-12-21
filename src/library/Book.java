@@ -1,3 +1,5 @@
+package library;
+
 public class Book {
     private String name;
     private int year;
@@ -57,9 +59,9 @@ public class Book {
     public void borrowBook() {
         if (this.available == true) {
             this.available = false;
-            System.out.println("Book borrowed successfully!");
+            System.out.println("library.Book borrowed successfully!");
         } else {
-            System.out.println("Book is not available!");
+            System.out.println("library.Book is not available!");
         }
     }
     public static int getBookCount() {

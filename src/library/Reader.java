@@ -1,3 +1,5 @@
+package library;
+
 public class Reader {
     private String name;
     private int age;
@@ -50,9 +52,9 @@ public class Reader {
     public void borrowBook() {
         if (canBorrow()) {
             this.booksBorrowed++;
-            System.out.println("Reader borrowed a book!");
+            System.out.println("library.Reader borrowed a book!");
         } else {
-            System.out.println("Book limit reached!");
+            System.out.println("library.Book limit reached!");
         }
     }
 }
