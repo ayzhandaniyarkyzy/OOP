@@ -1,18 +1,69 @@
 public class Book {
-    String name;
-    int year;
-    String author;
-    Book() {
+    private String name;
+    private int year;
+    private String author;
+    private boolean available;
+
+    private static int bookCount = 0;
+
+    public Book() {
+        this.name = "Unknown";
+        this.year = 0;
+        this.author = "Unknown";
+        this.available = true;
+        bookCount++;
     }
-    void setData(String name1, int year1, String author1) {
-        name = name1;
-        year = year1;
-        author = author1;
+    public Book(String name, int year, String author, boolean available) {
+        this.name = name;
+        this.year = year;
+        this.author = author;
+        this.available = available;
+        bookCount++;
     }
-    Book(String name2, int year2, String author2) {
-        name = name2;
-        year = year2;
-        author = author2;
+
+    public void setName(String name){
+        this.name = name;
+    }
+    public String getName(){
+        return this.name;
+    }
+    public void setYear(int year) {
+        if (year > 0) {
+            this.year = year;
+        } else {
+            System.out.println("Invalid year!");
+        }
+    }
+    public int getYear(){
+        return this.year;
+    }
+    public void setAuthor(String author){
+        this.author = author;
+    }
+    public String getAuthor(){
+        return this.author;
+    }
+    public boolean getAvailable() {
+        return this.available;
+    }
+
+    public void setAvailable(boolean available) {
+        this.available = available;
+    }
+    public int calculateAge(int currentYear) {
+        return currentYear - this.year;
+    }
+
+    public void borrowBook() {
+        if (this.available == true) {
+            this.available = false;
+            System.out.println("Book borrowed successfully!");
+        } else {
+            System.out.println("Book is not available!");
+        }
+    }
+    public static int getBookCount() {
+        return bookCount;
     }
 
 }
